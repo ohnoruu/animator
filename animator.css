@@ -1,0 +1,987 @@
+/* All styling for the Animator app. The .gleam files only attach class names.
+   Colors come from CSS variables on .app; theme-* classes swap the palette. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Theme tokens (Default = original Animator look) ─────────────────────── */
+
+.app {
+  /* Chrome */
+  --bg-app: #1a1a2e;
+  --bg-panel: #0f0f1e;
+  --bg-header: #1a1a3e;
+  --bg-deep: #0d0d1a;
+  --bg-canvas: #0a0a14;
+  --bg-active: #16162c;
+  --bg-control: rgba(15, 15, 30, 0.85);
+  --bg-match: #2a4a3a;
+  --border: #3a3a5e;
+  --border-btn: #4a4a8a;
+  --text: #d4c5a0;
+  --text-strong: #e8d8b0;
+  --text-muted: #b8a888;
+  --text-dim: #6a7a8a;
+  --text-group: #8a8aca;
+  --text-output: #cfe3ff;
+  --accent: #89ddff;
+  --btn-bg: #2a2a4a;
+  --btn-hover: #3a3a5e;
+  --focus-ring: #6a6aaa;
+  --accent-soft: rgba(137, 221, 255, 0.35);
+  /* CodeMirror syntax */
+  --cm-keyword: #c792ea;
+  --cm-comment: #6a7a6a;
+  --cm-string: #c3e88d;
+  --cm-number: #f78c6c;
+  --cm-atom: #82aaff;
+  --cm-type: #ffcb6b;
+  --cm-variable: #d4c5a0;
+  --cm-operator: #89ddff;
+}
+
+/* Ayu Dark — muted navy, soft gold accents */
+.app.theme-ayu {
+  --bg-app: #0f1419;
+  --bg-panel: #0b1015;
+  --bg-header: #1a1f29;
+  --bg-deep: #0a0e14;
+  --bg-canvas: #070b10;
+  --bg-active: #151a22;
+  --bg-control: rgba(10, 14, 20, 0.88);
+  --bg-match: #1e3a2f;
+  --border: #2a3544;
+  --border-btn: #3e4b59;
+  --text: #bfbdb6;
+  --text-strong: #e6b450;
+  --text-muted: #a1aab4;
+  --text-dim: #5c6773;
+  --text-group: #73b8ff;
+  --text-output: #d9d7ce;
+  --accent: #59c2ff;
+  --btn-bg: #1c232d;
+  --btn-hover: #2a3544;
+  --focus-ring: #59c2ff;
+  --accent-soft: rgba(89, 194, 255, 0.35);
+  --cm-keyword: #ff8f40;
+  --cm-comment: #5c6773;
+  --cm-string: #aad94c;
+  --cm-number: #ffb454;
+  --cm-atom: #59c2ff;
+  --cm-type: #ffcc66;
+  --cm-variable: #bfbdb6;
+  --cm-operator: #f29e74;
+}
+
+/* Monokai Pro — warm charcoal, pink/green */
+.app.theme-monokai-pro {
+  --bg-app: #2d2a2e;
+  --bg-panel: #221f22;
+  --bg-header: #363337;
+  --bg-deep: #19181a;
+  --bg-canvas: #141315;
+  --bg-active: #2c292c;
+  --bg-control: rgba(25, 24, 26, 0.9);
+  --bg-match: #3a4a35;
+  --border: #403e41;
+  --border-btn: #5b595c;
+  --text: #fcfcfa;
+  --text-strong: #ffd866;
+  --text-muted: #c1c0c0;
+  --text-dim: #727072;
+  --text-group: #ab9df2;
+  --text-output: #f5f4f1;
+  --accent: #78dce8;
+  --btn-bg: #403e41;
+  --btn-hover: #5b595c;
+  --focus-ring: #ff6188;
+  --accent-soft: rgba(120, 220, 232, 0.35);
+  --cm-keyword: #ff6188;
+  --cm-comment: #727072;
+  --cm-string: #a9dc76;
+  --cm-number: #ab9df2;
+  --cm-atom: #78dce8;
+  --cm-type: #ffd866;
+  --cm-variable: #fcfcfa;
+  --cm-operator: #ff6188;
+}
+
+/* Tokyo Night — cool blue-black */
+.app.theme-tokyo-night {
+  --bg-app: #1a1b26;
+  --bg-panel: #16161e;
+  --bg-header: #1f2335;
+  --bg-deep: #0f0f14;
+  --bg-canvas: #0d0e14;
+  --bg-active: #1e2030;
+  --bg-control: rgba(15, 15, 20, 0.9);
+  --bg-match: #1f3a2f;
+  --border: #3b4261;
+  --border-btn: #565f89;
+  --text: #c0caf5;
+  --text-strong: #7aa2f7;
+  --text-muted: #a9b1d6;
+  --text-dim: #565f89;
+  --text-group: #bb9af7;
+  --text-output: #c0caf5;
+  --accent: #7dcfff;
+  --btn-bg: #292e42;
+  --btn-hover: #3b4261;
+  --focus-ring: #7aa2f7;
+  --accent-soft: rgba(122, 162, 247, 0.35);
+  --cm-keyword: #bb9af7;
+  --cm-comment: #565f89;
+  --cm-string: #9ece6a;
+  --cm-number: #ff9e64;
+  --cm-atom: #7aa2f7;
+  --cm-type: #e0af68;
+  --cm-variable: #c0caf5;
+  --cm-operator: #89ddff;
+}
+
+/* SynthWave '84 — neon pink / cyan on deep purple */
+.app.theme-synthwave-84 {
+  --bg-app: #262335;
+  --bg-panel: #241b2f;
+  --bg-header: #2a2139;
+  --bg-deep: #1e1a2b;
+  --bg-canvas: #171520;
+  --bg-active: #2c253f;
+  --bg-control: rgba(30, 26, 43, 0.9);
+  --bg-match: #3a2f55;
+  --border: #413f4e;
+  --border-btn: #5a5470;
+  --text: #f1f0f2;
+  --text-strong: #ff7edb;
+  --text-muted: #b6b1b1;
+  --text-dim: #848bbd;
+  --text-group: #36f9f6;
+  --text-output: #f1f0f2;
+  --accent: #36f9f6;
+  --btn-bg: #2c253f;
+  --btn-hover: #413f4e;
+  --focus-ring: #ff7edb;
+  --accent-soft: rgba(255, 126, 219, 0.35);
+  --cm-keyword: #fede5d;
+  --cm-comment: #848bbd;
+  --cm-string: #ff8b39;
+  --cm-number: #f97e72;
+  --cm-atom: #f97e72;
+  --cm-type: #fe4450;
+  --cm-variable: #ff7edb;
+  --cm-operator: #fede5d;
+}
+
+/* Night Owl — deep navy, accessible low-light */
+.app.theme-night-owl {
+  --bg-app: #011627;
+  --bg-panel: #01111d;
+  --bg-header: #0b2942;
+  --bg-deep: #01111d;
+  --bg-canvas: #000c14;
+  --bg-active: #0b2942;
+  --bg-control: rgba(1, 17, 29, 0.9);
+  --bg-match: #1d3b53;
+  --border: #122d42;
+  --border-btn: #1d3b53;
+  --text: #d6deeb;
+  --text-strong: #82aaff;
+  --text-muted: #a1b5cc;
+  --text-dim: #637777;
+  --text-group: #c792ea;
+  --text-output: #d6deeb;
+  --accent: #7fdbca;
+  --btn-bg: #0b2942;
+  --btn-hover: #1d3b53;
+  --focus-ring: #7e57c2;
+  --accent-soft: rgba(127, 219, 202, 0.35);
+  --cm-keyword: #c792ea;
+  --cm-comment: #637777;
+  --cm-string: #ecc48d;
+  --cm-number: #f78c6c;
+  --cm-atom: #ff5874;
+  --cm-type: #ffcb8b;
+  --cm-variable: #d6deeb;
+  --cm-operator: #c792ea;
+}
+
+/* Cobalt2 — Wes Bos cobalt blue + yellow accents */
+.app.theme-cobalt2 {
+  --bg-app: #193549;
+  --bg-panel: #122738;
+  --bg-header: #15232d;
+  --bg-deep: #15232d;
+  --bg-canvas: #0d1f2a;
+  --bg-active: #1f4662;
+  --bg-control: rgba(18, 39, 56, 0.9);
+  --bg-match: #0d3a58;
+  --border: #0d3a58;
+  --border-btn: #1f4662;
+  --text: #ffffff;
+  --text-strong: #ffc600;
+  --text-muted: #aaaaaa;
+  --text-dim: #0088ff;
+  --text-group: #ff9d00;
+  --text-output: #e1efff;
+  --accent: #ffc600;
+  --btn-bg: #0d3a58;
+  --btn-hover: #1f4662;
+  --focus-ring: #ffc600;
+  --accent-soft: rgba(255, 198, 0, 0.35);
+  --cm-keyword: #ff9d00;
+  --cm-comment: #0088ff;
+  --cm-string: #a5ff90;
+  --cm-number: #ffee80;
+  --cm-atom: #ffee80;
+  --cm-type: #ffc600;
+  --cm-variable: #e1efff;
+  --cm-operator: #ff9d00;
+}
+
+/* Noctis — deep teal, pink keywords, mint strings */
+.app.theme-noctis {
+  --bg-app: #052529;
+  --bg-panel: #041e22;
+  --bg-header: #0a3339;
+  --bg-deep: #041c20;
+  --bg-canvas: #031618;
+  --bg-active: #0a3339;
+  --bg-control: rgba(4, 30, 34, 0.9);
+  --bg-match: #0e4048;
+  --border: #0e4048;
+  --border-btn: #17555e;
+  --text: #b2cacd;
+  --text-strong: #49e9a6;
+  --text-muted: #8ba3a6;
+  --text-dim: #5b7880;
+  --text-group: #df769b;
+  --text-output: #b2cacd;
+  --accent: #16a3b6;
+  --btn-bg: #0a3339;
+  --btn-hover: #0e4048;
+  --focus-ring: #df769b;
+  --accent-soft: rgba(22, 163, 182, 0.35);
+  --cm-keyword: #df769b;
+  --cm-comment: #5b7880;
+  --cm-string: #49e9a6;
+  --cm-number: #7060eb;
+  --cm-atom: #16a3b6;
+  --cm-type: #e4b781;
+  --cm-variable: #b2cacd;
+  --cm-operator: #df769b;
+}
+
+/* Pink Cat Boo — rose pink on blue-grey */
+.app.theme-pink-cat-boo {
+  --bg-app: #202330;
+  --bg-panel: #2d2f42;
+  --bg-header: #2d2f42;
+  --bg-deep: #1a1c28;
+  --bg-canvas: #161822;
+  --bg-active: #472541;
+  --bg-control: rgba(26, 28, 40, 0.9);
+  --bg-match: #472541;
+  --border: #363844;
+  --border-btn: #4a4c5e;
+  --text: #fff0f5;
+  --text-strong: #fe7c8e;
+  --text-muted: #eba4ac;
+  --text-dim: #6d7a72;
+  --text-group: #e6a1ff;
+  --text-output: #fff0f5;
+  --accent: #ffc85b;
+  --btn-bg: #363844;
+  --btn-hover: #472541;
+  --focus-ring: #ff4791;
+  --accent-soft: rgba(254, 124, 142, 0.35);
+  --cm-keyword: #ff4791;
+  --cm-comment: #6d7a72;
+  --cm-string: #fae8b6;
+  --cm-number: #ff38a2;
+  --cm-atom: #58b896;
+  --cm-type: #94afe8;
+  --cm-variable: #eba4ac;
+  --cm-operator: #ff4791;
+}
+
+/* Nebula — cosmic purple / blue (Nebula Original) */
+.app.theme-nebula {
+  --bg-app: #151517;
+  --bg-panel: #121213;
+  --bg-header: #1c1c1e;
+  --bg-deep: #0f0f11;
+  --bg-canvas: #0b0b0d;
+  --bg-active: #1c1c1e;
+  --bg-control: rgba(18, 18, 19, 0.92);
+  --bg-match: #460e68;
+  --border: #2a2a2e;
+  --border-btn: #3a3a40;
+  --text: #aaaaaa;
+  --text-strong: #da9be7;
+  --text-muted: #888890;
+  --text-dim: #77777f;
+  --text-group: #838dff;
+  --text-output: #c8c8d0;
+  --accent: #70a2ff;
+  --btn-bg: #1c1c1e;
+  --btn-hover: #2a2a2e;
+  --focus-ring: #da9be7;
+  --accent-soft: rgba(218, 155, 231, 0.35);
+  --cm-keyword: #838dff;
+  --cm-comment: #77777f;
+  --cm-string: #38e3d8;
+  --cm-number: #fbb3ff;
+  --cm-atom: #cf81ff;
+  --cm-type: #81bcff;
+  --cm-variable: #58caff;
+  --cm-operator: #d4d4d4;
+}
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-app);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. Width is set inline from the model (px) so the
+   user can drag the resize handle; the canvas column is flex:1 and fills the rest. */
+.code-col {
+  position: relative;
+  min-width: 280px;
+  max-width: 900px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* Drag gutter on the editor's right edge (extension #9). */
+.editor-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  z-index: 5;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+}
+.editor-resize-handle:hover,
+.app.is-resizing-editor .editor-resize-handle {
+  background: var(--accent-soft);
+}
+.app.is-resizing-editor {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border-btn);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: var(--btn-hover); }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+}
+.code-title {
+  color: var(--text-strong);
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.header-menus {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+.header-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.header-menu-label {
+  color: var(--text-strong);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.drawing-select {
+  max-width: 160px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--text-strong);
+  font-family: monospace;
+  font-size: 12px;
+}
+.pattern-select {
+  max-width: 120px;
+}
+.cursor-select {
+  max-width: 130px;
+}
+.trail-select {
+  max-width: 120px;
+}
+.theme-select {
+  max-width: 160px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible Guide + Built-ins panels under the editor.
+   Scroll lives on each open <details> (not on this wrapper), so the
+   scrollbar sits next to the docs instead of beside both collapsed headers. */
+.reference-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 14px 10px;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 45%;
+  overflow: hidden;
+}
+.reference-panels:has(.reference[open]) {
+  max-height: 55%;
+}
+.reference {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+/* Open panel fills remaining space and scrolls. <details> won't flex-constrain
+   its body in Chromium, so scroll the open details itself; sticky summary. */
+.reference[open] {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Thin transparent scrollbars for the editor and open Guide/Built-ins panels. */
+.code-editor .cm-scroller,
+.reference[open] {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--border) 55%, transparent) transparent;
+}
+.code-editor .cm-scroller::-webkit-scrollbar,
+.reference[open]::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.code-editor .cm-scroller::-webkit-scrollbar-track,
+.reference[open]::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-editor .cm-scroller::-webkit-scrollbar-thumb,
+.reference[open]::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: 4px;
+}
+.code-editor .cm-scroller::-webkit-scrollbar-thumb:hover,
+.reference[open]::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-dim) 70%, transparent);
+}
+.reference-summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+  background: var(--bg-deep);
+}
+.reference-summary:hover { color: var(--text-strong); }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid var(--border);
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: var(--text-group);
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+/* Guide section headers (DRAW, POINT, PATH, SHAPES) read stronger than Built-ins. */
+.guide .reference-group-title {
+  color: var(--text-strong);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.reference-entry { margin-bottom: 6px; }
+.reference-entry:last-child { margin-bottom: 0; }
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: var(--text-dim); font-size: 11px; }
+.reference-params {
+  list-style: disc;
+  margin: 2px 0 4px 1.15em;
+  padding: 0;
+}
+.reference-param {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 1px 0;
+}
+.reference-param::marker {
+  color: color-mix(in srgb, var(--text-group) 75%, transparent);
+}
+.reference-param-name {
+  color: var(--text-group);
+  font-family: monospace;
+  font-size: 11px;
+}
+.reference-param-desc {
+  color: var(--text-muted);
+}
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-canvas);
+  container-type: size;
+}
+
+/* Theme picker: top-right of the canvas pane (extension #5). */
+.theme-menu {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* Guides checkbox: top-left of the canvas, across from Theme (extension #11). */
+.guides-menu {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  pointer-events: auto;
+}
+/* Sit below the reveal-code button when the editor column is hidden. */
+.app.code-hidden .guides-menu {
+  top: 52px;
+}
+.guides-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 3px;
+}
+.guides-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  cursor: pointer;
+  user-select: none;
+}
+.guides-toggle:hover {
+  background: var(--btn-hover);
+  border-color: var(--accent);
+}
+.guides-checkbox {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1px solid var(--border-btn);
+  border-radius: 3px;
+  background: var(--bg-panel);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+}
+.guides-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.guides-checkbox:checked::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--bg-deep);
+  border-radius: 1px;
+}
+.guides-checkbox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.guides-caption {
+  color: var(--text-strong);
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* Hover coordinate readout (extension #11); positioned in viewport pixels. */
+.coord-tooltip {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-control);
+  color: var(--accent);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 60ms ease;
+}
+.coord-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Music / SFX mute toggles under Theme (extension #10). */
+.audio-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.audio-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.audio-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.audio-toggle-btn:hover {
+  background: var(--btn-hover);
+  border-color: var(--accent);
+}
+.audio-toggle-btn.is-off {
+  color: var(--text-dim);
+}
+.audio-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.audio-icon-wrap {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+.audio-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.audio-toggle-label {
+  color: var(--text-strong);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  user-select: none;
+}
+
+/* Sound Credits under Music/SFX (sources from sounds/README.md). */
+.sound-credits {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  max-width: 200px;
+}
+.sound-credits-summary {
+  padding: 5px 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 11px;
+  user-select: none;
+  list-style: none;
+}
+.sound-credits-summary::-webkit-details-marker { display: none; }
+.sound-credits-summary:hover { color: var(--text-strong); }
+.sound-credits[open] .sound-credits-summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--text-strong);
+}
+.sound-credits-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sound-credit {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.sound-credit-label {
+  color: var(--text-group);
+  font-family: monospace;
+}
+.sound-credit-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.sound-credit-link:hover {
+  text-decoration: underline;
+}
+
+/* The interpreter's List(Path) (or its error), shown as text before the
+   animation pane is built. */
+.output {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-output);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+/* Playback / shape controls overlaid on the animation pane. */
+.canvas-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+/* Play/pause toggle. .canvas-controls ignores pointer events so it doesn't block
+   the canvas, so the button opts back in; it sits at the left of the stack. */
+.pause-button {
+  align-self: flex-start;
+  pointer-events: auto;
+  min-width: 36px;
+  padding: 6px 10px;
+  font-size: 16px;
+  background: var(--bg-control);
+  border-color: var(--border);
+}
+.pause-button:hover {
+  background: var(--btn-hover);
+  border-color: var(--accent);
+}
+.pause-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--bg-control);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+}
+.control-label {
+  min-width: 3.5rem;
+  color: var(--text-strong);
+}
+.control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.control-value {
+  min-width: 2rem;
+  text-align: right;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--accent);
+}
+
+/* ── Startup splash (extension #7) ─────────────────────────────────────────
+   Always uses the Default theme palette (not the user's selected theme). */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+  pointer-events: auto;
+}
+.splash.splash-fade {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash-inner {
+  max-width: min(90vw, 36rem);
+  padding: 24px;
+  text-align: center;
+}
+.splash-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: 0.12em;
+  color: #e8d8b0;
+  min-height: 1.2em;
+  margin-bottom: 1rem;
+}
+.splash-credit {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  color: #b8a888;
+  min-height: 1.4em;
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+.splash-tagline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  color: #89ddff;
+  min-height: 1.3em;
+}
+.splash-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #89ddff;
+  animation: splash-blink 0.8s step-end infinite;
+}
+@keyframes splash-blink {
+  50% { opacity: 0; }
+}
