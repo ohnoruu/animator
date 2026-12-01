@@ -836,12 +836,35 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   text-decoration: underline;
 }
 
-/* The interpreter's List(Path) (or its error), shown as text before the
-   animation pane is built. */
-.output {
+.clear-cache-btn {
   align-self: stretch;
+  max-width: 200px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+}
+.clear-cache-btn:hover {
+  color: var(--text-strong);
+  background: var(--btn-hover);
+}
+
+/* The interpreter's List(Path) (or its error). Anchored below the top-right
+   theme/audio menus so it does not sit underneath those controls. */
+.output {
+  position: absolute;
+  top: 168px;
+  left: 16px;
+  right: 16px;
+  bottom: 100px;
+  z-index: 5;
   margin: 0;
-  padding: 16px;
+  padding: 12px 16px;
   overflow: auto;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px;
@@ -849,10 +872,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   color: var(--text-output);
   white-space: pre-wrap;
   word-break: break-word;
+  pointer-events: none;
 }
-/* Leave room for the reveal button, which only overlays this pane while the
-   code column is hidden. */
-.app.code-hidden .output { padding-top: 48px; }
 
 /* Button that reveals the code column again when it is hidden. */
 .reveal-code {
